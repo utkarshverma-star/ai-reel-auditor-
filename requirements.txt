@@ -1,8 +1,7 @@
-
 streamlit
 yt-dlp
 instaloader
-opencv-python-headless
+opencv-python
 numpy
 moviepy
 pandas
