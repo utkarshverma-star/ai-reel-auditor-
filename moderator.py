@@ -145,7 +145,7 @@ def safe_chat_completion(client, messages, response_format=None, is_vision=False
 # GUIDELINES LOADERS
 # ==========================================================
 
-def get_guidelines(excel_path=r"C:\Users\admin\Downloads\Book1 (2).xlsx", sheet_name="Sheet2"):
+def get_guidelines(excel_path="Book1 (2).xlsx", sheet_name="Sheet2"):
     """Load general content guidelines from Book1.xlsx."""
     try:
         df = pd.read_excel(excel_path, sheet_name=sheet_name)
@@ -156,7 +156,7 @@ def get_guidelines(excel_path=r"C:\Users\admin\Downloads\Book1 (2).xlsx", sheet_
         return ""
 
 
-def get_marketing_legal_rules(excel_path=r"C:\Users\admin\Downloads\Marketing Legal Product Rulebook.xlsx", product_npd=None, sheet_name=None):
+def get_marketing_legal_rules(excel_path="Marketing Legal Product Rulebook.xlsx", product_npd=None, sheet_name=None):
     """
     Load product-specific mandatory rules from Marketing Legal.xlsx.
     Only rows where IsMandatory == 'Yes' are returned.
@@ -1747,7 +1747,7 @@ def process_single_reel(video_path, product, pdf_folder):
         # ── Step 1: Load Guidelines ──────────────────────────────
         print("Step 1: Loading Guidelines...")
         
-        general_guidelines = get_guidelines(r"C:\Users\admin\Downloads\Book1 (2).xlsx")
+        general_guidelines = get_guidelines("Book1 (2).xlsx")
         if not general_guidelines:
             print("Failed to load general guidelines from Book1.xlsx. Skipping this reel.")
             return False
@@ -1785,7 +1785,7 @@ def process_single_reel(video_path, product, pdf_folder):
             product_npd = product
 
         marketing_rules = get_marketing_legal_rules(
-            r"C:\Users\admin\Downloads\Marketing Legal Product Rulebook.xlsx",
+            "Marketing Legal Product Rulebook.xlsx",
             product_npd,
             sheet_name
         )
