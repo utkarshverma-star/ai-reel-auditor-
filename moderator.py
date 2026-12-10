@@ -1729,6 +1729,12 @@ def process_single_reel(video_path, product, pdf_folder):
 
     # Create PDF subfolder if it doesn't exist
     os.makedirs(os.path.join(pdf_folder, product), exist_ok=True)
+
+    # Check if PDF already exists for this shortcode (duplicate prevention)
+    if os.path.exists(output_path):
+        print(f"PDF '{output_path}' already exists for shortcode '{shortcode}'. Skipping...")
+        return True  # Skipped due to duplicate
+    
     print(f"\n{'='*60}")
     print(f"Processing reel: {video_path}")
     print(f"Product: {product}")
@@ -1921,7 +1927,7 @@ def process_single_reel(video_path, product, pdf_folder):
 def main():
     parser = argparse.ArgumentParser(description="Reckitt Content Moderator v4 - Auto Process All Reels")
     parser.add_argument("--downloaded-dir", type=str, default="Downloaded Reels", help="Directory containing downloaded reels (default: Downloaded Reels)")
-    parser.add_argument("--pdf-dir", type=str, default="PDF", help="Directory for PDF output (default: PDF)")
+    parser.add_argument("--pdf-dir", type=str, default=r"C:\Users\IT Analytics\OneDrive - Reckitt\AI Reel Audit", help="Directory for PDF output (default: C:\\Users\\IT Analytics\\OneDrive - Reckitt\\AI Reel Audit)")
     args = parser.parse_args()
 
     downloaded_dir = args.downloaded_dir
