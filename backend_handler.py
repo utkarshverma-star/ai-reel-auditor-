@@ -340,16 +340,6 @@ class BackendHandler:
                 # Check if PDF already exists
                 shortcode = extract_shortcode(temp_path)
                 pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
-
-                if os.path.exists(pdf_path):
-                    print(f"PDF already exists: {pdf_path}")
-                    pdf_paths.append(pdf_path)
-                    already_existed += 1
-                    # Delete temp file
-                    if os.path.exists(temp_path):
-                        os.remove(temp_path)
-                    continue
-
                 # Process using moderator.py
                 result = process_single_reel(temp_path, normalized_product, self.pdf_output_dir)
 
