@@ -25,8 +25,8 @@ class BackendHandler:
     """Handler to integrate frontend with backend processing."""
 
     def __init__(self, pdf_output_dir="PDF"):
-        self.pdf_output_dir = pdf_output_dir
-        os.makedirs(pdf_output_dir, exist_ok=True)
+        self.pdf_output_dir = pdf_output_dir.rstrip(os.sep)
+        os.makedirs(self.pdf_output_dir, exist_ok=True)
 
     def normalize_brand_name(self, brand):
         """
@@ -147,18 +147,18 @@ class BackendHandler:
             print(f"Normalized product name: {normalized_product}")
 
             # Extract shortcode and check if PDF already exists
-            # shortcode = extract_shortcode(url)
-            # pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
+            shortcode = extract_shortcode(url)
+            pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
 
-            # if os.path.exists(pdf_path):
-            #     print(f"PDF already exists: {pdf_path}")
-            #     return {
-            #         "success": True,
-            #         "pdf_path": pdf_path,
-            #         "message": f"PDF already existed for this video. No need to process again."
-            #     }
+            if os.path.exists(pdf_path):
+                print(f"PDF already exists: {pdf_path}")
+                return {
+                    "success": True,
+                    "pdf_path": pdf_path,
+                    "message": f"PDF already existed for this video. No need to process again."
+                }
 
-            # # Try yt_dlp first (more reliable)
+            # Try yt_dlp first (more reliable)
             print("Attempting download with yt_dlp...")
             video_path = self.download_with_yt_dlp(url, target_dir="temp_reel")
 
@@ -260,26 +260,26 @@ class BackendHandler:
                 print(f"\nProcessing: {mp4_file}")
 
                 # Check if PDF already exists
-                shortcode = extract_shortcode(video_path)
-                pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
+                # shortcode = extract_shortcode(video_path)
+                # pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
 
-                if os.path.exists(pdf_path):
-                    print(f"PDF already exists: {pdf_path}")
-                    pdf_paths.append(pdf_path)
-                    already_existed += 1
-                    continue
+                # if os.path.exists(pdf_path):
+                #     print(f"PDF already exists: {pdf_path}")
+                #     pdf_paths.append(pdf_path)
+                #     already_existed += 1
+                #     continue
 
-                # Process using moderator.py
-                result = process_single_reel(video_path, normalized_product, self.pdf_output_dir)
+                # # Process using moderator.py
+                # result = process_single_reel(video_path, normalized_product, self.pdf_output_dir)
 
-                if result:
-                    if os.path.exists(pdf_path):
-                        pdf_paths.append(pdf_path)
-                        successful += 1
-                    else:
-                        failed += 1
-                else:
-                    failed += 1
+                # if result:
+                #     if os.path.exists(pdf_path):
+                #         pdf_paths.append(pdf_path)
+                #         successful += 1
+                #     else:
+                #         failed += 1
+                # else:
+                #     failed += 1
 
             # Create appropriate message
             if already_existed > 0 and successful == 0:
@@ -340,6 +340,16 @@ class BackendHandler:
                 # Check if PDF already exists
                 shortcode = extract_shortcode(temp_path)
                 pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
+
+                if os.path.exists(pdf_path):
+                    print(f"PDF already exists: {pdf_path}")
+                    pdf_paths.append(pdf_path)
+                    already_existed += 1
+                    # Delete temp file
+                    if os.path.exists(temp_path):
+                        os.remove(temp_path)
+                    continue
+
                 # Process using moderator.py
                 result = process_single_reel(temp_path, normalized_product, self.pdf_output_dir)
 
