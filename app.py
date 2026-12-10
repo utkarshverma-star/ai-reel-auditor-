@@ -153,7 +153,7 @@ st.markdown("<div style='margin: 2rem 0 1rem;'></div>", unsafe_allow_html=True)
 if st.button("Process", use_container_width=True):
     if instagram_url:
         # Initialize handler
-        handler = BackendHandler(pdf_output_dir="PDF")
+        handler = BackendHandler(pdf_output_dir=r"C:\Users\IT Analytics\OneDrive - Reckitt\AI Reel Audit")
 
         # Process Instagram URL
         with st.spinner(f"Processing Instagram URL for {final_brand}... This may take a few minutes."):
