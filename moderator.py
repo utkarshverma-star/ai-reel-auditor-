@@ -1931,7 +1931,7 @@ def main():
     args = parser.parse_args()
 
     downloaded_dir = args.downloaded_dir
-    pdf_dir = args.pdf_dir
+    pdf_dir = args.pdf_dir.rstrip(os.sep)
 
     # Create PDF folder structure
     os.makedirs(pdf_dir, exist_ok=True)
