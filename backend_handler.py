@@ -149,15 +149,6 @@ class BackendHandler:
             # Extract shortcode and check if PDF already exists
             shortcode = extract_shortcode(url)
             pdf_path = os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf")
-
-            if os.path.exists(pdf_path):
-                print(f"PDF already exists: {pdf_path}")
-                return {
-                    "success": True,
-                    "pdf_path": pdf_path,
-                    "message": f"PDF already existed for this video. No need to process again."
-                }
-
             # Try yt_dlp first (more reliable)
             print("Attempting download with yt_dlp...")
             video_path = self.download_with_yt_dlp(url, target_dir="temp_reel")
