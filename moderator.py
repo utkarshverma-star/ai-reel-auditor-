@@ -1729,12 +1729,6 @@ def process_single_reel(video_path, product, pdf_folder):
 
     # Create PDF subfolder if it doesn't exist
     os.makedirs(os.path.join(pdf_folder, product), exist_ok=True)
-
-    # Check if PDF already exists for this shortcode (duplicate prevention)
-    if os.path.exists(output_path):
-        print(f"PDF '{output_path}' already exists for shortcode '{shortcode}'. Skipping...")
-        return True  # Skipped due to duplicate
-    
     print(f"\n{'='*60}")
     print(f"Processing reel: {video_path}")
     print(f"Product: {product}")
